@@ -1,0 +1,19 @@
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(../assets/manrope-600.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(../assets/manrope-800.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#0b0a1c;color:#f4f4fa;font:600 15px/1.35 Manrope,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sound{position:fixed;right:12px;top:calc(20px + env(safe-area-inset-top,0px));font:inherit;font-size:13px;color:#fff;background:#ffffff14;border:1px solid #ffffff30;border-radius:99px;padding:8px 14px;cursor:pointer}
+.dock{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,340px);text-align:center}
+.cta{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 14px 4px;border-radius:24px;color:inherit;text-decoration:none;background:#17152fd9;border:1px solid #8b7cff55;box-shadow:0 14px 40px #0009;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .2s,box-shadow .4s,border-color .4s}
+.cta:hover{transform:translateY(-3px);border-color:#8b7cff}.cta:active{transform:scale(.98)}
+.cta.hl{border-color:#5ee6c4;box-shadow:0 0 36px #8b7cff99}
+a:focus-visible,button:focus-visible{outline:3px solid #5ee6c4;outline-offset:3px}
+.who{display:flex;align-items:center;gap:10px;text-align:left}.who img{width:42px;height:42px;border-radius:11px}
+.who b{display:block;font-weight:800;font-size:17px}.who span{display:block;font-size:12.5px;color:#b9b6d6}
+.badge{width:194px;height:75px;margin:-2px 0 -4px}
+.alt{display:none;margin:10px 0 8px;padding:12px 24px;border-radius:10px;background:#000;border:1px solid #777;font-weight:800;font-size:16px}
+.nobadge .badge{display:none}.nobadge .alt{display:block}
+.legal{margin-top:5px;font-size:9px;color:#8583a0}
+@media (max-height:620px){.who{display:none}.cta{padding-top:4px}}
