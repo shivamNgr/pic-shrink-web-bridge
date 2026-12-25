@@ -79,12 +79,12 @@ function draw(t){let i=S.length-1;while(S[i][0]>t)i--;const l=t-S[i][0];
 function dot(a,b,r,c){x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=c;x.fill()}
 /* runtime */
 const audio=document.getElementById('music'),snd=document.getElementById('sound'),cta=document.getElementById('cta');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let base=performance.now(),raf,T=still?29:0;
+let base=performance.now(),raf,T=0;
 function size(){DPR=Math.min(devicePixelRatio||1,2);VW=cv.width=innerWidth*DPR;VH=cv.height=innerHeight*DPR;DOCK=(innerHeight-cta.getBoundingClientRect().top)*DPR;draw(T)}
-function loop(now){T=audio.paused?((now-base)/1000)%DUR:audio.currentTime%DUR;T=Math.max(0,T);draw(T);cta.classList.toggle('hl',T>27.5);raf=requestAnimationFrame(loop)}
-function label(){const on=!audio.paused;snd.textContent=on?'Music on':'Play music';snd.setAttribute('aria-pressed',on)}
+function loop(now){T=((now-base)/1000)%DUR;T=Math.max(0,T);draw(T);raf=requestAnimationFrame(loop)}
+function label(){const on=!audio.paused;snd.setAttribute('aria-pressed',on);snd.querySelector('.sound-label').textContent=on?'On':'Music'}
 snd.onclick=async()=>{if(audio.paused){audio.currentTime=T;try{await audio.play()}catch(e){}}else{base=performance.now()-audio.currentTime*1000;audio.pause()}label()};
-let resume=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=!audio.paused;audio.pause();cancelAnimationFrame(raf)}else{base=performance.now()-T*1000;if(resume)audio.play().catch(()=>{});label();if(!still)raf=requestAnimationFrame(loop)}});
+let resume=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){resume=!audio.paused;audio.pause();cancelAnimationFrame(raf)}else{base=performance.now()-T*1000;if(resume)audio.play().catch(()=>{});label();raf=requestAnimationFrame(loop)}});
 addEventListener('resize',size);
-function start(){size();if(!still){base=performance.now();raf=requestAnimationFrame(loop)}}
+function start(){size();base=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 IC.onload=IC.onerror=()=>Promise.race([Promise.all([document.fonts.load('800 50px Manrope'),document.fonts.load('600 50px Manrope')]),new Promise(r=>setTimeout(r,1500))]).then(start,start);IC.src='assets/icon.webp';

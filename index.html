@@ -3,33 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pic Shrink: Doc Scanner | Compress images and make PDFs</title>
-<meta name="description" content="Compress, resize and crop photos and turn important documents into a PDF with Pic Shrink for Android.">
 <meta name="theme-color" content="#0b0a1c">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Pic Shrink: Doc Scanner">
-<meta property="og:description" content="Compress, resize, crop and make PDFs on your phone.">
-<meta property="og:image" content="https://shivamngr.github.io/pic-shrink-web-bridge/assets/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<title>Pic Shrink – Download for Android</title>
+<meta name="description" content="Scan documents, compress photos and create PDFs with Pic Shrink for Android.">
 <link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
 <link rel="preload" href="assets/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/app.js" defer></script>
 </head>
 <body>
-<h1 class="sr">Pic Shrink: compress, resize, crop and make PDFs</h1>
-<canvas id="c" role="img" aria-label="Animation of Pic Shrink adding, cropping and compressing an important document, then saving it as a PDF"></canvas>
-<button id="sound" type="button" aria-pressed="false">Play music</button>
-<audio id="music" src="assets/music.mp3" loop preload="none" playsinline></audio>
-<div class="dock">
-<a class="cta" id="cta" href="https://play.google.com/store/apps/details?id=com.AlphaLightStudio.PicShrink" target="_blank" rel="noopener" aria-label="Download Pic Shrink from Google Play">
-<span class="who"><img src="assets/icon.webp" alt="" width="42" height="42"><span class="who-copy"><b>Get Pic Shrink</b><span>Smaller photos and clean PDFs on Android</span></span></span>
-<img class="badge" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" onerror="this.parentNode.classList.add('nobadge')">
-<span class="alt" aria-hidden="true">Get it on Google Play</span>
-</a>
-<p class="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
-</div>
-<noscript><style>canvas,#sound{display:none}</style></noscript>
+<h1 class="sr">Pic Shrink – Doc Scanner</h1>
+<main id="app-shell" aria-label="Pic Shrink app preview">
+  <canvas id="c" role="img" aria-label="Animated preview of Pic Shrink scanning documents, compressing photos and creating PDFs"></canvas>
+  <button id="sound" type="button" aria-label="Toggle music" aria-pressed="false"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">Music</span></button>
+  <audio id="music" src="assets/music.mp3" loop preload="none" playsinline></audio>
+  <div class="bottom-action">
+    <a class="download" id="cta" href="https://play.google.com/store/apps/details?id=com.AlphaLightStudio.PicShrink" target="_blank" rel="noopener" aria-label="Download Pic Shrink from Google Play">
+      <span class="app-icon"><img src="assets/icon.webp" alt="" width="48" height="48"></span>
+      <span class="download-copy"><strong>Download Pic Shrink</strong><small>Free on Google Play</small></span>
+      <span class="download-arrow" aria-hidden="true">↓</span>
+    </a>
+    <p class="trust-line">Scan · Compress · Create PDFs</p>
+  </div>
+</main>
+<noscript><style>#c{display:none}</style></noscript>
 </body>
 </html>
